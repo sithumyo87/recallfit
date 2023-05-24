@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:workout/Auth/Account.dart';
 import 'package:workout/Page/Home.dart';
+import 'package:workout/Page/Workout.dart';
+import 'package:workout/Page/Workout_detail.dart';
+import 'package:workout/Page/Workout_play.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +19,10 @@ class MyApp extends StatelessWidget {
       
       debugShowCheckedModeBanner: false,
      routes: {
-      '/' : (context) => Home(),
+      // '/' : (context) => Home(),
+      // '/' : (context) => WorkoutDetail(),
+      '/' : (context) => WorkoutPlay(),
+      '/workout' : (context) => Workout(),
      },
      theme: ThemeData(fontFamily: "English",scaffoldBackgroundColor: Colors.black,
        primaryTextTheme: Typography(platform: TargetPlatform.iOS).white,
