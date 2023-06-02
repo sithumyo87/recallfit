@@ -19,9 +19,9 @@ class MyApp extends StatelessWidget {
       
       debugShowCheckedModeBanner: false,
      routes: {
-      // '/' : (context) => Home(),
-      // '/' : (context) => WorkoutDetail(),
-      '/' : (context) => WorkoutPlay(),
+      '/' : (context) => Home(),
+      '/workout_detail' : (context) => WorkoutDetail(),
+      '/workout_play' : (context) => WorkoutPlay(),
       '/workout' : (context) => Workout(),
      },
      theme: ThemeData(fontFamily: "English",scaffoldBackgroundColor: Colors.black,

@@ -22,8 +22,8 @@ class _WorkoutPlayState extends State<WorkoutPlay> {
   }
 
   loadVideoPlayer() {
-    controller = VideoPlayerController.network(
-        'https://www.fluttercampus.com/video.mp4');
+    controller = VideoPlayerController.asset(
+        'assets/video/test.mp4');
     controller.addListener(() {
       setState(() {});
     });

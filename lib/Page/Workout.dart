@@ -70,38 +70,43 @@ class _WorkoutState extends State<Workout> {
 
   Widget WorkoutProgram(String wname, String wimage) {
     var mSize = MediaQuery.of(context).size;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8.0),
-      child: Stack(
-        children: [
-          ClipRRect(
-              borderRadius: BorderRadius.circular(8.0),
-              child: Image.network(
-                wimage,
-                fit: BoxFit.cover,
-                width: mSize.width,
-                height: 130,
-              )),
-          Positioned.fill(
-            child: Align(
-              alignment: Alignment.bottomLeft,
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("${wname} Workout", style: Constant.buildTitle(20)),
-                    Icon(
-                      Icons.play_circle_fill_rounded,
-                      size: 35,
-                      color: Constant.primary,
-                    )
-                  ],
+    return InkWell(
+      onTap: (){
+        Navigator.pushNamed(context, '/workout_detail');
+      },
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8.0),
+        child: Stack(
+          children: [
+            ClipRRect(
+                borderRadius: BorderRadius.circular(8.0),
+                child: Image.network(
+                  wimage,
+                  fit: BoxFit.cover,
+                  width: mSize.width,
+                  height: 130,
+                )),
+            Positioned.fill(
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text("${wname} Workout", style: Constant.buildTitle(20)),
+                      Icon(
+                        Icons.play_circle_fill_rounded,
+                        size: 35,
+                        color: Constant.primary,
+                      )
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -110,9 +110,7 @@ class _WorkoutDetailState extends State<WorkoutDetail> {
     num no = no1 + 1;
     return InkWell(
       onTap: () {
-        Navigator.pushNamed(context, '/song_detail', arguments: {
-          'songId': 2,
-        });
+        Navigator.pushNamed(context, '/workout_play');
       },
       child: Row(
         children: [
