@@ -18,14 +18,14 @@ class CategoryCard extends StatelessWidget {
         child: Container(
                     // padding: EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: Color.fromARGB(255, 33, 42, 49),
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                       BoxShadow(
                         offset: Offset(0,17),
                         blurRadius: 17,
                         spreadRadius: -23,
-                        color: Constant.primary
+                        color: Colors.black
                       )
                     ]
                     ),

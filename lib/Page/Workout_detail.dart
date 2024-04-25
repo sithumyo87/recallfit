@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:workout/Constant.dart';
+import 'package:workout/util/Loading.dart';
 
 class WorkoutDetail extends StatefulWidget {
   const WorkoutDetail({super.key});
@@ -18,10 +19,16 @@ class _WorkoutDetailState extends State<WorkoutDetail> {
       appBar: AppBar(
         title: Text("Chest Workout"),
         backgroundColor: Constant.primary, // appbar color.
-        foregroundColor: Colors.black,
+        foregroundColor: Colors.white,
         centerTitle: true,
       ),
-      body: Padding(
+      body:  FutureBuilder(
+        future: Constant.buildText(),
+        builder: (BuildContext context, AsyncSnapshot snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return Loading();
+          } else {
+            return Padding(
         padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,6 +89,9 @@ class _WorkoutDetailState extends State<WorkoutDetail> {
             ),
           ],
         ),
+      );
+          }
+        },
       ),
     );
   }

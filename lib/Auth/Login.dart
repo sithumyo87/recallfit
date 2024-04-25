@@ -1,0 +1,228 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter/src/widgets/placeholder.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:workout/Constant.dart';
+import 'package:workout/Page/Home.dart';
+import 'package:workout/util/Loading.dart';
+
+class Login extends StatefulWidget {
+   final Function()? onTap;
+  const Login({super.key,required this.onTap});
+
+  @override
+  State<Login> createState() => _LoginState();
+
+  
+}
+
+
+
+class _LoginState extends State<Login> {
+ 
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  
+  final textFieldFocusNode = FocusNode();
+  bool _obscured = false;
+
+  void singUserIn() async{
+    showDialog(context: context, builder: (context){
+      return const Center(
+        child: CircularProgressIndicator(),
+      );
+    
+    });
+    try{
+      await FirebaseAuth.instance.signInWithEmailAndPassword(email: emailController.text, password: passwordController.text);
+      Navigator.pop(context);
+    } on FirebaseAuthException catch(e){
+      Navigator.pop(context);
+      if (e.code == 'user-not-found') {
+    print('No user found for that email.');
+  } else if (e.code == 'wrong-password') {
+    print('Wrong password provided for that user.');
+
+       showAlertDialog('wrong credentials', context);
+      }
+    }
+
+    
+  }
+  
+
+  void _toggleObscured() {
+    setState(() {
+      _obscured = !_obscured;
+      if (textFieldFocusNode.hasPrimaryFocus)
+        return; // If focus is on text field, dont unfocus
+      textFieldFocusNode.canRequestFocus =
+          false; // Prevents focus if tap on eye
+    });
+  }
+  @override
+  Widget build(BuildContext context) {
+    var mSize = MediaQuery.of(context).size;
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body:  SingleChildScrollView(
+        child: Padding(
+          padding:const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+          child: Column(
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.only(top: 140.0),
+                child: Center(
+                  child: Container(
+                      width: 200,
+                      height: 100,
+                      /*decoration: BoxDecoration( 
+                    color: Colors.red, 
+                    borderRadius: BorderRadius.circular(50.0)),*/
+                      child: Image.asset('assets/image/logo.png')),
+                ),
+              ),
+              Text('Sign in To Continue',style:  TextStyle(color: Constant.primary),),
+              SizedBox(height: 19,),
+              Padding(
+                //padding: const EdgeInsets.only(left:15.0,right: 15.0,top:0,bottom: 0),
+                padding: EdgeInsets.symmetric(horizontal: 15),
+                child: TextField(
+                  style: TextStyle(color: Colors.white),
+                  controller: emailController,
+                  decoration: InputDecoration(
+                       prefixIcon: Icon(Icons.email,
+                        color: Constant.primary,
+                      ),
+                      border: OutlineInputBorder(),
+                      enabledBorder: const OutlineInputBorder(
+                        borderSide:
+                            const BorderSide(color: Constant.primary, width: 0.0),
+                      ),
+                      labelText: 'Phone number, email or username',
+                      labelStyle: TextStyle(color: Constant.primary),
+                      
+                      hintText: 'Enter valid email id as abc@gmail.com'),
+                ),
+              ),
+              
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: 15.0, right: 15.0, top: 15, bottom: 0),
+                //padding: EdgeInsets.symmetric(horizontal: 15),
+                child: TextField(
+                  style: TextStyle(color: Colors.white),
+                  controller: passwordController,
+                 keyboardType: TextInputType.visiblePassword,
+                  obscureText: _obscured,
+                  focusNode: textFieldFocusNode,
+                  decoration: InputDecoration(
+                    prefixIcon: Icon(Icons.lock,
+                        color: Constant.primary,
+                      ),
+                       suffixIcon: Padding(
+                        padding: const EdgeInsets.fromLTRB(0, 0, 4, 0),
+                        child: GestureDetector(
+                          onTap: _toggleObscured,
+                          child: Icon(
+                            _obscured
+                                ? Icons.visibility_rounded
+                                : Icons.visibility_off_rounded,
+                            size: 24,color: Constant.primary,
+                          ),
+                        ),
+                      ),
+                      border: OutlineInputBorder(),
+                      enabledBorder: const OutlineInputBorder(
+                        borderSide:
+                            const BorderSide(color: Constant.primary, width: 0.0),
+                      ),
+                      labelText: 'Password',
+                      labelStyle: TextStyle(color: Constant.primary),
+                      hintText: 'Enter secure password'),
+                ),
+              ),
+               Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                child: InkWell(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text('Forget Password',
+                          style: TextStyle(color: Constant.primary)),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 60,
+                width: mSize.width /3,
+                child: Container(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 20.0),
+                    child: ElevatedButton(
+                      child: Text(
+                        'Log in ',
+                        style: TextStyle(color: Colors.white, fontSize: 15),
+                      ),
+                      onPressed: () {
+              
+                        singUserIn();
+                        print('Successfully log in ');
+                        // Navigator.pushNamed(context, '/home');
+                      },
+                    ),
+                  ),
+                ),
+              ),
+             
+              SizedBox(
+                height: 50,
+              ),
+              Container(
+                  child: Center(
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 62),
+                      child: Text("Don't have account?",style: TextStyle(color: Colors.white),),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 1.0),
+                      child: GestureDetector(
+                          onTap: widget.onTap,
+                          child: Text(
+                            'Create a new Account',
+                            style: TextStyle(fontSize: 14, color: Colors.blue),
+                          )),
+                    )
+                  ],
+                ),
+              ))
+            ],
+          ),
+        ),
+      ));
+          }
+       
+
+  void showAlertDialog(String title, BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(title),
+            // content: Text(content),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: title != 'Unauthorized' ? Text('CLOSE') : Text('OKAY'),
+              )
+            ],
+          );
+        });
+  }
+}

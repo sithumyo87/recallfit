@@ -3,6 +3,7 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:workout/Constant.dart';
 import 'package:workout/Page/Bottom_nav.dart';
+import 'package:workout/util/Loading.dart';
 
 class Workout extends StatefulWidget {
   const Workout({super.key});
@@ -12,6 +13,9 @@ class Workout extends StatefulWidget {
 }
 
 class _WorkoutState extends State<Workout> {
+
+  List category = ['Chest','Back','Shoulder','leg','Bicep','Tricep'];
+
   @override
   Widget build(BuildContext context) {
     
@@ -21,25 +25,75 @@ class _WorkoutState extends State<Workout> {
       appBar: AppBar(
         title: Text("Workout Program"),
         backgroundColor: Constant.primary, // appbar color.
-      foregroundColor: Colors.black,
+      foregroundColor: Colors.white,
       ),
-      body: SingleChildScrollView(
+      body:  FutureBuilder(
+        future: Constant.buildText(),
+        builder: (BuildContext context, AsyncSnapshot snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return Loading();
+          } else {
+            return SingleChildScrollView(
         child: Padding(
-         padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 14),
+         padding: const EdgeInsets.symmetric(horizontal: 30,vertical: 14),
           child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            SizedBox(
+              height: 5,
+            ),
+             
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 15),
+              padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
               child: Text(
-                "Find Your Best Workout",
-                style: Constant.buildTitle(30),
+                "Workout Activities",
+                style: Constant.buildTitle(25),
               ),
             ),
             SizedBox(
-              height: 20,
+              height: 10,
             ),
-            WorkoutProgram("Chest",
+          Container(
+                height: 30,
+                child: ListView.builder(
+                  physics: const BouncingScrollPhysics(),
+                  scrollDirection: Axis.horizontal,
+                  itemCount: category.length,
+                  itemBuilder: (context, index) => GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        // selectedIndex = index;
+                        // if (category[selectedIndex] == "Trending now") {
+                        //   TrendingNow();
+                        // }
+                      });
+                    },
+                    child: Container(
+                      alignment: Alignment.center,
+                      margin: const EdgeInsets.only(left: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      decoration: BoxDecoration(
+                        color: index == 1
+                            ? Constant.primary
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(5),
+                        border: Border.all(
+                          color: Colors.white30,
+                          width: 1.0,
+                        ),
+                      ),
+                      child: Text(
+                        category[index],
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+        SizedBox(
+                height: 15,
+              ),
+           WorkoutProgram("Chest",
                 "https://images.unsplash.com/photo-1584466977773-e625c37cdd50?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=387&q=80"),
             SizedBox(height: 20,),
             WorkoutProgram("Back",
@@ -64,6 +118,9 @@ class _WorkoutState extends State<Workout> {
           ],
             ),
         ),
+      );
+          }
+        },
       ),
     );
   }
@@ -80,12 +137,7 @@ class _WorkoutState extends State<Workout> {
           children: [
             ClipRRect(
                 borderRadius: BorderRadius.circular(8.0),
-                child: Image.network(
-                  wimage,
-                  fit: BoxFit.cover,
-                  width: mSize.width,
-                  height: 130,
-                )),
+                child: Constant.imageLoadingNetworkForProgram(wimage, mSize.width)),
             Positioned.fill(
               child: Align(
                 alignment: Alignment.bottomLeft,
@@ -94,11 +146,11 @@ class _WorkoutState extends State<Workout> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text("${wname} Workout", style: Constant.buildTitle(20)),
+                      Text("${wname} Workout", style: TextStyle(color: Colors.white,fontSize: 16)),
                       Icon(
                         Icons.play_circle_fill_rounded,
                         size: 35,
-                        color: Constant.primary,
+                        color: Colors.white,
                       )
                     ],
                   ),

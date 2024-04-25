@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "952968938615",
+    "project_id": "recallfit-login",
+    "storage_bucket": "recallfit-login.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:952968938615:android:815e2ab2e81fe632717272",
+        "android_client_info": {
+          "package_name": "com.example.workout"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "952968938615-lmp1cbar18o1q87ickqoclo72dpuu117.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.workout",
+            "certificate_hash": "96dfa0f207a42f1ac99a57f05f2dcbb23baab481"
+          }
+        },
+        {
+          "client_id": "952968938615-jr7ra23abrvt9leh17ikm13cq283hrla.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDc7tvXGoc3XTU_UHPZxiFdrr-XBBHne7Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "952968938615-jr7ra23abrvt9leh17ikm13cq283hrla.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "952968938615-p4t2oeku0kp1dfsh0ot8h2ig5i7ed34a.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.workout"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
