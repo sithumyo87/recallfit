@@ -1,4 +1,4 @@
-package com.example.workout
+package recallfit.workout
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -46,6 +46,40 @@ class Constant {
     return new Future.delayed(
         const Duration(seconds: 2), () => print('waiting'));
   }
+
+  static String trainingCat(String id){
+    if(id == "1"){
+      return "Chest";
+    }else if(id == "2"){
+      return "Back";
+    }else if(id == "3"){
+      return "Shoulder";
+    }else if(id == "4"){
+      return "Leg";
+    }
+    return "";
+  }
+
+  static SnackBar snackBar1(){
+    return  SnackBar(
+    content: const Text(
+      'Internet Connected',
+      style: TextStyle(color: Colors.white),
+    ),
+    backgroundColor: Colors.green,
+  );
+  }
+
+   static SnackBar snackBar2(){
+    return  SnackBar(
+    content: const Text(
+      'No Internet Connection',
+      style: TextStyle(color: Colors.white),
+    ),
+    backgroundColor: Colors.red,
+  );
+  }
+  
 }
 
 

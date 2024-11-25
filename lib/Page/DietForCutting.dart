@@ -1,22 +1,63 @@
 
-import 'package:clean_calendar/clean_calendar.dart';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:workout/Constant.dart';
 import 'package:workout/Page/Bottom_nav.dart';
+import 'package:workout/Page/DietForBulking.dart';
+import 'package:workout/Page/Diet_detail.dart';
 import 'package:workout/util/Loading.dart';
+import 'package:http/http.dart' as http;
 
-class Diet extends StatefulWidget {
-  const Diet({super.key});
+class DietForCutting extends StatefulWidget {
+  const DietForCutting({super.key});
 
   @override
-  State<Diet> createState() => _DietState();
+  State<DietForCutting> createState() => _DietForCuttingState();
 }
 
-class _DietState extends State<Diet> {
+class _DietForCuttingState extends State<DietForCutting> {
+  bool isLoading = true;
+  var diet;
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   getFormData();
+  //   print("Data is On");
+  // }
 
+  // void getFormData() async {
+  //   try {
+  //     var url = Uri.parse(
+  //         'http://192.168.99.90/WorkoutFit-main/public/api/diet/');
+  //     print('get list url $url');
+  //     http.Response response = await http.get(url);
+  //     print('repsone $response');
+  //     var data = jsonDecode(response.body);
+  //     print(data);
 
+  //     if (data['status'] == true) {
+  //       setState(() {
+  //          diet = data['diet'];
+  //         print(diet);
+  //       });
+  //       stopLoading();
+  //     } else {
+  //       stopLoading();
+  //       showAlertDialog(
+  //         data['title'],
+  //         data['message'],
+  //         context,
+  //       );
+  //     }
+  //   } catch (e) {
+  //     stopLoading();
+  //     print('exception $e');
+  //     // showAlertDialog( data['title'], data['message'],context);
+  //   }
+  // }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -58,7 +99,9 @@ class _DietState extends State<Diet> {
                                     side:
                                         BorderSide(color: Constant.primary)))),
                         onPressed: () =>
-                            Navigator.pushNamed(context, '/diet')),
+                        Navigator.push(context, MaterialPageRoute(
+                builder: (context) => DietForCutting()))
+                            ),
                   ),
                 ),
                 SizedBox(
@@ -76,7 +119,11 @@ class _DietState extends State<Diet> {
                               RoundedRectangleBorder(
                                   // borderRadius: BorderRadius.circular(18.0),
                                   side: BorderSide(color: Constant.primary)))),
-                      onPressed: () => Navigator.pushNamed(context, '/diet')),
+                      onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => DietForBulking()))
+                ),
                 )
               ],
             ),
@@ -111,13 +158,15 @@ Widget getNumberCalender($i){
   
   return InkWell(
     onTap: (){
-      Navigator.pushNamed(context, '/diet_detail',
-            arguments: {'id': $i});
+      Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => DietDetail(type: 'cutting',day: $i)));
     },
     child: Container(
         
           decoration: BoxDecoration(
-            color: Colors.green,
+            // color: Colors.green,
             border: Border.all(
               color: Constant.primary,
               width: 1,
@@ -135,5 +184,32 @@ Widget getNumberCalender($i){
         ),
   );
 }
+  void stopLoading() {
+    if (this.mounted) {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
+
+   void showAlertDialog(String title, String content, BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(title),
+            content: Text(content),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: Text('CLOSE'),
+              )
+            ],
+          );
+        });
+  }
+
 }
 

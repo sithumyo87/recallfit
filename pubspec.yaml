@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.0.0+7
 
 environment:
   sdk: '>=2.19.6 <3.0.0'
@@ -38,14 +38,31 @@ dependencies:
   cupertino_icons: ^1.0.2
   flutter_svg: ^2.0.5
   google_nav_bar: ^5.0.6
-  clean_calendar: ^1.1.0
-  flutter_easyloading: ^3.0.5
-  chewie: ^1.7.5
-  flutter_facebook_login: ^3.0.0
   firebase_core: ^2.24.2
   firebase_auth: ^4.16.0
   google_sign_in: ^6.1.6
   cloud_firestore: ^4.14.0
+  youtube_player_flutter: ^8.1.2
+  flutter_login_facebook: ^2.0.0
+  flutter_facebook_auth: ^5.0.11
+  http: ^0.13.6
+  flutter_html: ^3.0.0-beta.2
+  url_launcher: ^6.1.11
+  # flutter_string_utils: ^2.0.0
+  connectivity_plus: 2.3.0
+  get: ^4.6.5
+  internet_connection_checker: ^1.0.0+1
+  intl: any
+  flutter_localizations:
+    sdk: flutter
+  provider: ^6.0.4
+  country_flags: ^1.1.1
+  flutter_launcher_icons: ^0.9.2
+  change_app_package_name:
+  cached_network_image: ^3.2.3
+  skeleton_loader: ^2.0.0+4
+  shimmer: ^2.0.0
+  
 
 dev_dependencies:
   flutter_test:
@@ -58,16 +75,24 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^2.0.0
 
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/image/logo.png"
+
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
 flutter:
 
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  generate: true 
 
   # To add assets to your application, add an assets section, like this:
   assets:
@@ -92,6 +117,13 @@ flutter:
         - asset: assets/fonts/Oswald-Regular.ttf
         - asset: assets/fonts/Oswald-Bold.ttf
         - asset: assets/fonts/Oswald-Light.ttf
+        - asset: assets/fonts/Padauk-Bold.ttf
+        - asset: assets/fonts/Padauk-Regular.ttf
+
+    - family: Padauk
+      fonts:
+        - asset: assets/fonts/Padauk-Bold.ttf
+        - asset: assets/fonts/Padauk-Regular.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro

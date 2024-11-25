@@ -32,7 +32,7 @@ class _AuthPageState extends State<AuthPage> {
         if(snapshot.hasData){
           return Home();
         }else{
-         return LoginOrRegisterPage();
+         return LoginOrRegisterPage(typeSign: widget.typeSign);
         }
       },),
     );

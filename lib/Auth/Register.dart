@@ -2,7 +2,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/src/widgets/placeholder.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:workout/Auth/model.dart';
 import 'package:workout/Constant.dart';
 import 'package:workout/Page/Home.dart';
 import 'package:workout/net/firebase.dart';
@@ -23,16 +25,17 @@ class _RegisterState extends State<Register> {
   final emailController = TextEditingController();
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final GoogleSignIn googleSignIn = GoogleSignIn();
+  // final facebookLogin = FacebookLogin();
 
    final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
 
-  void SignUserUp() async{
-    showDialog(context: context, builder: (context){
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
-    });
+  void signUserUp() async{
+    // showDialog(context: context, builder: (context){
+    //   return const Center(
+    //     child: CircularProgressIndicator(),
+    //   );
+    // });
 
     try {
       if(passwordController.text ==  confirmPasswordController.text){
@@ -40,9 +43,9 @@ class _RegisterState extends State<Register> {
             email: emailController.text, password: passwordController.text);
             User? updateUser = FirebaseAuth.instance.currentUser;
             updateUser!.updateDisplayName( usernameController.text,);
-            userSetup("premium",usernameController.text,"");
+            userSetup("free",usernameController.text,"");
       }else{
-        Navigator.pop(context);
+        // Navigator.pop(context);
         print("Hello");
         showAlertDialog("Password Dont match",context);
         // Navigator.pop(context);
@@ -56,6 +59,46 @@ class _RegisterState extends State<Register> {
         print('Wrong password provided for that user.'); 
       }
       showAlertDialog('${e.message}', context);
+    }
+  }
+
+ Future<Resource?> signInWithFacebook() async {
+    try {
+      final LoginResult loginResult = await FacebookAuth.instance.login();
+      switch(loginResult.status){
+        case LoginStatus.success:
+          final AuthCredential facebookCrediential = FacebookAuthProvider.credential(loginResult.accessToken!.token);
+          final UserCredential = await _auth.signInWithCredential(facebookCrediential);
+          return Resource(status: Status.Success);
+          case LoginStatus.cancelled:
+          return Resource(status: Status.Cancelled);
+          case LoginStatus.failed:
+          return Resource(status: Status.Error);
+          default:
+          return null;
+      }
+      // if (loginResult.status == LoginStatus.success) {
+      //   final AccessToken accessToken = loginResult.accessToken!;
+      //   final OAuthCredential credential =
+      //       FacebookAuthProvider.credential(accessToken.token);
+      //       Navigator.push(
+      //       context, MaterialPageRoute(builder: (context) => Home()));
+      //   return await FirebaseAuth.instance.signInWithCredential(credential);
+        
+      // } else {
+      //   throw FirebaseAuthException(
+      //     code: 'Facebook Login Failed',
+      //     message: 'The Facebook login was not successful.',
+      //   );
+      // }
+    } on FirebaseAuthException catch (e) {
+      // Handle Firebase authentication exceptions
+      print('Firebase Auth Exception: ${e.message}');
+      throw e; // rethrow the exception
+    } catch (e) {
+      // Handle other exceptions
+      print('Other Exception: $e');
+      throw e; // rethrow the exception
     }
   }
 
@@ -77,8 +120,8 @@ class _RegisterState extends State<Register> {
       print(e);
     }
   }
-  bool _obscured1 = false;
-  bool _obscured2 = false;
+  bool _obscured1 = true;
+  bool _obscured2 = true;
 
   void _toggleObscured1() {
     setState(() {
@@ -295,7 +338,7 @@ class _RegisterState extends State<Register> {
                         ),
                         onPressed: () {
                           print('Successfully Sign Up ');
-                          SignUserUp();
+                          signUserUp();
                           //  Navigator.pushNamed(context, '/home');
                         },
                       ),
@@ -315,45 +358,47 @@ class _RegisterState extends State<Register> {
                   ),
                 ),
                 SizedBox(
-                  height: 20,
+                  height: 5,
                 ),
                  Padding(
                    padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 60),
                    child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                      children: [
-                       ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          primary: Colors.white,
-                          onPrimary: Colors.black,
-                        ),
-                        onPressed: () {
-                          // googleLogin();
+                      //  ElevatedButton(
+                      //   style: ElevatedButton.styleFrom(
+                      //     primary: Colors.white,
+                      //     onPrimary: Colors.black,
+                      //   ),
+                      //   onPressed: () {
+                      //     // googleLogin();
+                      //     signInWithFacebook();
                           
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: const [
-                              Image(
-                                image: AssetImage("assets/image/facebook_logo.png"),
-                                height: 18.0,
-                                width: 24,
-                              ),
+                      //   },
+                      //   child: Padding(
+                      //     padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
+                      //     child: Row(
+                      //       mainAxisSize: MainAxisSize.min,
+                      //       mainAxisAlignment: MainAxisAlignment.center,
+                      //       children: const [
+                      //         Image(
+                      //           image: AssetImage("assets/image/facebook_logo.png"),
+                      //           height: 18.0,
+                      //           width: 24,
+                      //         ),
                              
-                            ],
-                          ),
-                        ),
-                             ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      //        ),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           primary: Colors.white,
                           onPrimary: Colors.black,
                         ),
                         onPressed: () {
-                          _signInWithGoogle();
+                          print("Google");
+                         _signInWithGoogle();
                         },
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
@@ -374,9 +419,9 @@ class _RegisterState extends State<Register> {
                    ),
                  ),
         
-                  SizedBox(
-                    height: 50,
-                  ),
+                  // SizedBox(
+                  //   height: 50,
+                  // ),
                   Container(
                       child: Center(
                     child: Row(

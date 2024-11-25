@@ -5,13 +5,15 @@ import 'package:workout/Auth/Register.dart';
 import 'package:workout/net/firebase.dart';
 
 class LoginOrRegisterPage extends StatefulWidget {
-  const LoginOrRegisterPage({super.key});
+  final typeSign;
+  const LoginOrRegisterPage({super.key, required this.typeSign});
 
   @override
   State<LoginOrRegisterPage> createState() => _LoginOrRegisterPageState();
 }
 
 class _LoginOrRegisterPageState extends State<LoginOrRegisterPage> {
+  String? typeSign;
    bool showLoginPage = true;
 
   void tooglePages() {
@@ -21,15 +23,31 @@ class _LoginOrRegisterPageState extends State<LoginOrRegisterPage> {
   }
   @override
   Widget build(BuildContext context) {
-   if(showLoginPage){
-    getData();
-    return Login(
-      onTap:tooglePages,
-    );
-   }else{
-    return Register(
-        onTap: tooglePages,
-      );
-   }
+    print(widget.typeSign);
+    if(widget.typeSign == "login"){
+      print("This is login");
+      if (showLoginPage) {
+        return Login(
+          onTap: tooglePages,
+        );
+      } else {
+        return Register(
+          onTap: tooglePages,
+        );
+      }
+    }else{
+      if (showLoginPage) {
+        getData();
+        return Register(
+          onTap: tooglePages,
+        );
+        
+      } else {
+        return Login(
+          onTap: tooglePages,
+        );
+      }
+    }
+   
   }
 }

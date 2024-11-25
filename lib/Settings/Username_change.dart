@@ -1,8 +1,11 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:workout/Constant.dart';
 import 'package:workout/Page/Bottom_nav.dart';
+import 'package:workout/util/Loading.dart';
 
 class UsernameChange extends StatefulWidget {
   const UsernameChange({super.key});
@@ -12,6 +15,20 @@ class UsernameChange extends StatefulWidget {
 }
 
 class _UsernameChangeState extends State<UsernameChange> {
+    final usernameController = TextEditingController();
+  @override
+  void initState() {
+    // accountUpdate();
+    super.initState();
+  }
+  Future<void> accountUpdate() async {
+    CollectionReference users = FirebaseFirestore.instance.collection('Users');
+    FirebaseAuth auth = FirebaseAuth.instance;
+    String uid = auth.currentUser!.uid.toString();
+  auth.currentUser!.updateDisplayName( usernameController.text);
+  }
+  
+
   @override
   Widget build(BuildContext context) {
     TextEditingController usernameController = TextEditingController();
@@ -70,6 +87,8 @@ class _UsernameChangeState extends State<UsernameChange> {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       child: TextFormField(
+        
+        controller: usernameController,
         decoration: InputDecoration(
              prefixIcon: Icon(Icons.email,
               color: Constant.primary,
@@ -82,10 +101,10 @@ class _UsernameChangeState extends State<UsernameChange> {
             labelText: 'New Username',
             labelStyle: TextStyle(color: Constant.primary),
             hintText: 'Enter New Username'),
-             style: TextStyle(fontSize: 14),
+             style: TextStyle(fontSize: 14,color: Colors.white),
         validator: (value) {
           if (value == null || value.isEmpty) {
-            return "${name}ကို ထည့်ပါ။";
+            return "Pls Add ${name}။";
           }
         },
       ),
@@ -112,8 +131,28 @@ class _UsernameChangeState extends State<UsernameChange> {
                 primary: Constant.primary,
                 padding: EdgeInsets.symmetric(horizontal: 15, vertical: 7)),
             onPressed: () {
-              // startLoading();
-              // saveFile(context);
+                accountUpdate();
+                 showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                      title: Text("Successfully Updated"),
+                      // content: Text(content),
+                      actions: <Widget>[
+                        TextButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          child: Text("Done"),
+                        )
+                      ],
+                    );
+                    
+                  });
+                  setState(() {
+                //<-- Clear at the end
+                usernameController.clear();
+              });
             },
             child: Text(
               "Update",
@@ -122,6 +161,8 @@ class _UsernameChangeState extends State<UsernameChange> {
       ],
     );
   }
+
+  
 
   void goToBack() {
     Navigator.of(context).pop();

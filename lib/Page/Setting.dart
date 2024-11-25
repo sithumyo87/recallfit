@@ -1,8 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:workout/Constant.dart';
 import 'package:workout/Page/Bottom_nav.dart';
+import 'package:workout/Page/Get_started.dart';
 import 'package:workout/Settings/Account_setting.dart';
 
 class Setting extends StatefulWidget {
@@ -51,7 +53,7 @@ class _SettingState extends State<Setting> {
                         Icons.person,"Account", link: "/account_setting"
                       ),
                       Container(height: 0.6, color: Colors.white30),
-                      getListViewContent(Icons.notifications, "Notification"),
+                      getListViewContent(Icons.contact_page, "Contact",link: "/contact"),
                       Container(height: 0.6, color: Colors.white30),
                   getListViewContent(Icons.logout, "Log Out"),
                   Container(height: 0.6, color: Colors.white30),
@@ -77,10 +79,51 @@ class _SettingState extends State<Setting> {
     );
   }
 
+void signUserOut() {
+    _exitApp(context);
+  }
+
+  Future<dynamic> _exitApp(BuildContext context) {
+    return showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Do you want to Log Out?'),
+          // content: Text('We hate to see you leave...'),
+          actions: <Widget>[
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                primary: Colors.white,
+                onPrimary: Colors.black,
+              ),
+              onPressed: () {
+                print("you choose no");
+                Navigator.of(context).pop(false);
+              },
+              child: Text(
+                'No',
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                FirebaseAuth.instance.signOut();
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => GetStarted()));
+              },
+              child: Text('Yes'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
 Widget getListViewContent(licon,lname, {link="/setting"}){
  return  ListTile(
   onTap: () {
-        Navigator.pushNamed(context, link);
+    print(lname);
+        lname == "Log Out" ? signUserOut() : Navigator.pushNamed(context, link);
+       
       },
             dense: true,
             minLeadingWidth: 10.0,

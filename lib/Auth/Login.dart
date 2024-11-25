@@ -2,10 +2,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/src/widgets/placeholder.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:workout/Auth/model.dart';
 import 'package:workout/Constant.dart';
 import 'package:workout/Page/Home.dart';
+import 'package:workout/net/firebase.dart';
 import 'package:workout/util/Loading.dart';
+
 
 class Login extends StatefulWidget {
    final Function()? onTap;
@@ -23,9 +27,13 @@ class _LoginState extends State<Login> {
  
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+    final GoogleSignIn googleSignIn = GoogleSignIn();
+
+  ValueNotifier userCredential = ValueNotifier('');
+   final FirebaseAuth _auth = FirebaseAuth.instance;
   
   final textFieldFocusNode = FocusNode();
-  bool _obscured = false;
+  bool _obscured = true;
 
   void singUserIn() async{
     showDialog(context: context, builder: (context){
@@ -36,7 +44,7 @@ class _LoginState extends State<Login> {
     });
     try{
       await FirebaseAuth.instance.signInWithEmailAndPassword(email: emailController.text, password: passwordController.text);
-      Navigator.pop(context);
+      Navigator.of(context, rootNavigator: true).pop();
     } on FirebaseAuthException catch(e){
       Navigator.pop(context);
       if (e.code == 'user-not-found') {
@@ -45,10 +53,105 @@ class _LoginState extends State<Login> {
     print('Wrong password provided for that user.');
 
        showAlertDialog('wrong credentials', context);
+      }else{
+        showAlertDialog('No User Found', context);
       }
     }
 
     
+  }
+
+  Future<Resource?> signInWithFacebook() async {
+    try {
+      final LoginResult loginResult = await FacebookAuth.instance.login();
+      switch (loginResult.status) {
+        case LoginStatus.success:
+          final AuthCredential facebookCrediential =
+              FacebookAuthProvider.credential(loginResult.accessToken!.token);
+          final UserCredential =
+              await _auth.signInWithCredential(facebookCrediential);
+          return Resource(status: Status.Success);
+        case LoginStatus.cancelled:
+          return Resource(status: Status.Cancelled);
+        case LoginStatus.failed:
+          return Resource(status: Status.Error);
+        default:
+          return null;
+      }
+      // if (loginResult.status == LoginStatus.success) {
+      //   final AccessToken accessToken = loginResult.accessToken!;
+      //   final OAuthCredential credential =
+      //       FacebookAuthProvider.credential(accessToken.token);
+      //       Navigator.push(
+      //       context, MaterialPageRoute(builder: (context) => Home()));
+      //   return await FirebaseAuth.instance.signInWithCredential(credential);
+
+      // } else {
+      //   throw FirebaseAuthException(
+      //     code: 'Facebook Login Failed',
+      //     message: 'The Facebook login was not successful.',
+      //   );
+      // }
+    } on FirebaseAuthException catch (e) {
+      // Handle Firebase authentication exceptions
+      print('Firebase Auth Exception: ${e.message}');
+      throw e; // rethrow the exception
+    } catch (e) {
+      // Handle other exceptions
+      print('Other Exception: $e');
+      throw e; // rethrow the exception
+    }
+  }
+
+  Future<void> _signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount? googleSignInAccount =
+          await googleSignIn.signIn();
+          showDialog(
+        context: context,
+        builder: (BuildContext context) => Loading(),
+      ); 
+      if (googleSignInAccount != null) {
+        final GoogleSignInAuthentication googleSignInAuthentication =
+            await googleSignInAccount.authentication;
+        final AuthCredential credential = GoogleAuthProvider.credential(
+            accessToken: googleSignInAuthentication.accessToken,
+            idToken: googleSignInAuthentication.idToken);
+        await _auth.signInWithCredential(credential);
+        userSetup("free","","");
+        Navigator.push(
+            context, MaterialPageRoute(builder: (context) => Home()));
+      }
+    } catch (e) {
+      print('Other Exception: $e');
+      throw e; 
+    }
+  }
+
+  Future<void> loginWithEmailAndPassword(String email, String password) async {
+    try {
+      final authResult = await FirebaseAuth.instance
+          .signInWithEmailAndPassword(email: email, password: password);
+      if (authResult.user != null) {
+        Navigator.of(context).pushReplacementNamed('home');
+      }
+    } on FirebaseAuthException catch (e) {
+      print(e.toString());
+      if (e.code == 'wrong-password') {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text("Wrong Password"),
+        ));
+      } else if (e.code == 'user-not-found') {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text("User not found"),
+        ));
+      } else if (e.code == 'invalid-email') {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text("Invalid E-Mail"),
+        ));
+      }
+      return null;
+    }
   }
   
 
@@ -62,6 +165,7 @@ class _LoginState extends State<Login> {
     });
   }
   @override
+  
   Widget build(BuildContext context) {
     var mSize = MediaQuery.of(context).size;
     return Scaffold(
@@ -176,10 +280,89 @@ class _LoginState extends State<Login> {
                   ),
                 ),
               ),
-             
+              Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                  child: InkWell(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('--------- Or Sign In With ---------',
+                            style: TextStyle(color: Constant.primary)),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 10, horizontal: 60),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // ElevatedButton(
+                      //   style: ElevatedButton.styleFrom(
+                      //     primary: Colors.white,
+                      //     onPrimary: Colors.black,
+                      //   ),
+                      //   onPressed: () {
+                      //     // googleLogin();
+                      //     signInWithFacebook();
+                      //   },
+                      //   child: Padding(
+                      //     padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
+                      //     child: Row(
+                      //       mainAxisSize: MainAxisSize.min,
+                      //       mainAxisAlignment: MainAxisAlignment.center,
+                      //       children: const [
+                      //         Image(
+                      //           image: AssetImage(
+                      //               "assets/image/facebook_logo.png"),
+                      //           height: 18.0,
+                      //           width: 24,
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          primary: Colors.white,
+                          onPrimary: Colors.black,
+                        ),
+                        onPressed: () async{
+                          _signInWithGoogle();
+                          print("Google");
+                          // loginWithEmailAndPassword(
+                          //         emailController.text,passwordController.text);
+                          //   if (userCredential.value != null){}
+                              // print(userCredential.value.user!.email);
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: const [
+                              Image(
+                                image:
+                                    AssetImage("assets/image/google_logo.png"),
+                                height: 18.0,
+                                width: 24,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               SizedBox(
                 height: 50,
               ),
+              
               Container(
                   child: Center(
                 child: Row(

@@ -51,5 +51,18 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>1184236959613868</string>
+			</array>
+		</dict>
+	</array>
+	<key>1184236959613868</key>
+	<string>1184236959613868</string>
+	<key>Si Thu Myo</key>
+	<string>Recall Fit</string>
 </dict>
 </plist>

@@ -41,53 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBHmzdRWyz63lQ6NKOkojjUpLuVGjVIvV0',
-    appId: '1:952968938615:web:48bd4dd01cf0aa87717272',
-    messagingSenderId: '952968938615',
-    projectId: 'recallfit-login',
-    authDomain: 'recallfit-login.firebaseapp.com',
-    storageBucket: 'recallfit-login.appspot.com',
-    measurementId: 'G-NCCYHJRKXH',
+    apiKey: 'AIzaSyAIflxilU1RQCkFtbBvj2usLiwiYa2vl4U',
+    appId: '1:44652552742:web:071dd9b2de94010a4efce7',
+    messagingSenderId: '44652552742',
+    projectId: 'recallfitness-9714d',
+    authDomain: 'recallfitness-9714d.firebaseapp.com',
+    storageBucket: 'recallfitness-9714d.appspot.com',
+    measurementId: 'G-914QBXN53R',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDc7tvXGoc3XTU_UHPZxiFdrr-XBBHne7Y',
-    appId: '1:952968938615:android:815e2ab2e81fe632717272',
-    messagingSenderId: '952968938615',
-    projectId: 'recallfit-login',
-    storageBucket: 'recallfit-login.appspot.com',
+    apiKey: 'AIzaSyC2ogSlQUtpp8AYvCZvRJzlO9bzUdcGPMU',
+    appId: '1:44652552742:android:6e06ba82e8aa1af84efce7',
+    messagingSenderId: '44652552742',
+    projectId: 'recallfitness-9714d',
+    storageBucket: 'recallfitness-9714d.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBqxosKmoLW5hDqdXdpz6ubO6QasOhbLds',
-    appId: '1:952968938615:ios:7089bbf0b1fd18e0717272',
-    messagingSenderId: '952968938615',
-    projectId: 'recallfit-login',
-    storageBucket: 'recallfit-login.appspot.com',
-    androidClientId: '952968938615-lmp1cbar18o1q87ickqoclo72dpuu117.apps.googleusercontent.com',
-    iosClientId: '952968938615-p4t2oeku0kp1dfsh0ot8h2ig5i7ed34a.apps.googleusercontent.com',
+    apiKey: 'AIzaSyBRJOmElXDy3IVBMDXa6CMPUra9lkL_jHc',
+    appId: '1:44652552742:ios:6bdd690184d7fc574efce7',
+    messagingSenderId: '44652552742',
+    projectId: 'recallfitness-9714d',
+    storageBucket: 'recallfitness-9714d.appspot.com',
     iosBundleId: 'com.example.workout',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBqxosKmoLW5hDqdXdpz6ubO6QasOhbLds',
-    appId: '1:952968938615:ios:7089bbf0b1fd18e0717272',
-    messagingSenderId: '952968938615',
-    projectId: 'recallfit-login',
-    storageBucket: 'recallfit-login.appspot.com',
-    androidClientId: '952968938615-lmp1cbar18o1q87ickqoclo72dpuu117.apps.googleusercontent.com',
-    iosClientId: '952968938615-p4t2oeku0kp1dfsh0ot8h2ig5i7ed34a.apps.googleusercontent.com',
+    apiKey: 'AIzaSyBRJOmElXDy3IVBMDXa6CMPUra9lkL_jHc',
+    appId: '1:44652552742:ios:6bdd690184d7fc574efce7',
+    messagingSenderId: '44652552742',
+    projectId: 'recallfitness-9714d',
+    storageBucket: 'recallfitness-9714d.appspot.com',
     iosBundleId: 'com.example.workout',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBHmzdRWyz63lQ6NKOkojjUpLuVGjVIvV0',
-    appId: '1:952968938615:web:ac19f7ff20e5cd0e717272',
-    messagingSenderId: '952968938615',
-    projectId: 'recallfit-login',
-    authDomain: 'recallfit-login.firebaseapp.com',
-    storageBucket: 'recallfit-login.appspot.com',
-    measurementId: 'G-SVXVCXXKDZ',
+    apiKey: 'AIzaSyAIflxilU1RQCkFtbBvj2usLiwiYa2vl4U',
+    appId: '1:44652552742:web:5208329fa5152fa74efce7',
+    messagingSenderId: '44652552742',
+    projectId: 'recallfitness-9714d',
+    authDomain: 'recallfitness-9714d.firebaseapp.com',
+    storageBucket: 'recallfitness-9714d.appspot.com',
+    measurementId: 'G-M16DQETYD1',
   );
 
 }
