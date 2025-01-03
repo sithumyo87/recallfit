@@ -270,7 +270,7 @@ class _HomeState extends State<Home> {
                         ClipRRect(
                             borderRadius: BorderRadius.circular(30),
                             child: Constant.imageLoadingNetwork(
-                                'https://t4.ftcdn.net/jpg/03/17/72/47/360_F_317724775_qHtWjnT8YbRdFNIuq5PWsSYypRhOmalS.jpg')),
+                                'https://images.pexels.com/photos/13849267/pexels-photo-13849267.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2')),
                         Positioned.fill(
                           child: Align(
                             alignment: Alignment.bottomLeft,

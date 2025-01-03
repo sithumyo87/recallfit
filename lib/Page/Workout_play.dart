@@ -43,7 +43,7 @@ class _WorkoutPlayState extends State<WorkoutPlay> {
       
     _controller = YoutubePlayerController(
       initialVideoId:
-           widget.video, // https://www.youtube.com/watch?v=Tb9k9_Bo-G4
+          widget.video ?? 'qt-yiDubabk',// https://www.youtube.com/watch?v=Tb9k9_Bo-G4
       flags: YoutubePlayerFlags(
         autoPlay: true,
         mute: true,
