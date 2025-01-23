@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -5,7 +7,10 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:workout/Constant.dart';
 import 'package:workout/Page/Bottom_nav.dart';
+import 'package:workout/api/apilink.dart';
 import 'package:workout/util/Loading.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class UsernameChange extends StatefulWidget {
   const UsernameChange({super.key});
@@ -16,17 +21,57 @@ class UsernameChange extends StatefulWidget {
 
 class _UsernameChangeState extends State<UsernameChange> {
     final usernameController = TextEditingController();
+    String? userId;
   @override
   void initState() {
     // accountUpdate();
+    getUserData();
     super.initState();
   }
-  Future<void> accountUpdate() async {
-    CollectionReference users = FirebaseFirestore.instance.collection('Users');
-    FirebaseAuth auth = FirebaseAuth.instance;
-    String uid = auth.currentUser!.uid.toString();
-  auth.currentUser!.updateDisplayName( usernameController.text);
+  // Future<void> accountUpdate() async {
+  //   CollectionReference users = FirebaseFirestore.instance.collection('Users');
+  //   FirebaseAuth auth = FirebaseAuth.instance;
+  //   String uid = auth.currentUser!.uid.toString();
+  // auth.currentUser!.updateDisplayName( usernameController.text);
+  // }
+
+   void getUserData() async {
+
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      userId = prefs.getInt("id").toString();
+      // print("this is accou")
+    });
   }
+
+  void accountUpdate() async{
+     try {
+       print(userId);
+      var response = await http.post(
+         
+          // ignore: unnecessary_brace_in_string_interps
+          Uri.parse('${apiPath}/nameUpd/${userId}'),
+          body: {
+            'name': usernameController.text,
+          });
+
+      if (response.statusCode == 200) {
+        var data = jsonDecode(response.body);
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+         await prefs.setString("name", data["user"]["name"]);
+      } else {
+        // Navigator.pop(context);
+        showAlertDialog('wrong credentials!', context);
+        print('failed');
+      }
+    } catch (e) {
+      Navigator.pop(context);
+      print(e.toString());
+    }
+
+  }
+
+ 
   
 
   @override
@@ -132,6 +177,7 @@ class _UsernameChangeState extends State<UsernameChange> {
                 padding: EdgeInsets.symmetric(horizontal: 15, vertical: 7)),
             onPressed: () {
                 accountUpdate();
+                // accountUpdateByBackend()
                  showDialog(
                   context: context,
                   builder: (BuildContext context) {
@@ -166,5 +212,24 @@ class _UsernameChangeState extends State<UsernameChange> {
 
   void goToBack() {
     Navigator.of(context).pop();
+  }
+
+   void showAlertDialog(String title, BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(title),
+            // content: Text(content),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: title != 'Unauthorized' ? Text('CLOSE') : Text('OKAY'),
+              )
+            ],
+          );
+        });
   }
 }

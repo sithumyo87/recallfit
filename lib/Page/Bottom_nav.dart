@@ -19,7 +19,7 @@ class BottomNav extends StatefulWidget {
 class _BottomNavState extends State<BottomNav> {
   @override
   void initState() {
-    getAccountType();
+    // getAccountType();
     super.initState();
   }
 
@@ -63,21 +63,23 @@ class _BottomNavState extends State<BottomNav> {
                   Navigator.pushNamed(context, '/workout');
                   break;
                 case 2:
-                if (accountType == "(premium)") {
-                     Navigator.pushNamed(context, '/program');
-                  } else {
-                    showPremium();
-                  }
+                Navigator.pushNamed(context, '/program');
+                // if (accountType == "(premium)") {
+                //      Navigator.pushNamed(context, '/program');
+                //   } else {
+                //     showPremium();
+                //   }
                  
                   break;
                 case 3:
+                 Navigator.pushNamed(context, '/dietForCutting');
                   // showPremium();
                   // print(accountType);
-                  if (accountType == "(premium)") {
-                    Navigator.pushNamed(context, '/dietForCutting');
-                  } else {
-                    showPremium();
-                  }
+                  // if (accountType == "(premium)") {
+                  //   Navigator.pushNamed(context, '/dietForCutting');
+                  // } else {
+                  //   showPremium();
+                  // }
 
                   break;
                 // case 4:

@@ -66,88 +66,90 @@ class _DietForCuttingState extends State<DietForCutting> {
         elevation: 2,
         title: const Text("Diet Plan"),
       ),
-      body:  FutureBuilder(
-        future: Constant.buildText(),
-        builder: (BuildContext context, AsyncSnapshot snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
-             return Loading();
-          } else {
-            return Column(
-        children: [
-           Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.max,
-              children: [
-                SizedBox(
-                  height: 100,
-                ),
-                SizedBox(
-                  width: 100,
-                  child: InkWell(
+      body:  SingleChildScrollView(
+        child: FutureBuilder(
+          future: Constant.buildText(),
+          builder: (BuildContext context, AsyncSnapshot snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+               return Loading();
+            } else {
+              return Column(
+          children: [
+             Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  SizedBox(
+                    height: 100,
+                  ),
+                  SizedBox(
+                    width: 100,
+                    child: InkWell(
+                      child: ElevatedButton(
+                          child: Text("W.Loss".toUpperCase(),
+                              style: TextStyle(fontSize: 14)),
+                          style: ButtonStyle(
+                              foregroundColor:
+                                  MaterialStateProperty.all<Color>(Colors.white),
+                              backgroundColor: MaterialStateProperty.all<Color>(
+                                  Constant.primary),
+                              shape: MaterialStateProperty.all<
+                                      RoundedRectangleBorder>(
+                                  RoundedRectangleBorder(
+                                      // borderRadius: BorderRadius.circular(18.0),
+                                      side:
+                                          BorderSide(color: Constant.primary)))),
+                          onPressed: () =>
+                          Navigator.push(context, MaterialPageRoute(
+                  builder: (context) => DietForCutting()))
+                              ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 100,
                     child: ElevatedButton(
-                        child: Text("W.Loss".toUpperCase(),
+                        child: Text("W.Gain".toUpperCase(),
                             style: TextStyle(fontSize: 14)),
                         style: ButtonStyle(
                             foregroundColor:
                                 MaterialStateProperty.all<Color>(Colors.white),
                             backgroundColor: MaterialStateProperty.all<Color>(
-                                Constant.primary),
+                                Colors.transparent),
                             shape: MaterialStateProperty.all<
                                     RoundedRectangleBorder>(
                                 RoundedRectangleBorder(
                                     // borderRadius: BorderRadius.circular(18.0),
-                                    side:
-                                        BorderSide(color: Constant.primary)))),
-                        onPressed: () =>
-                        Navigator.push(context, MaterialPageRoute(
-                builder: (context) => DietForCutting()))
-                            ),
+                                    side: BorderSide(color: Constant.primary)))),
+                        onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => DietForBulking()))
                   ),
-                ),
-                SizedBox(
-                  width: 100,
-                  child: ElevatedButton(
-                      child: Text("W.Gain".toUpperCase(),
-                          style: TextStyle(fontSize: 14)),
-                      style: ButtonStyle(
-                          foregroundColor:
-                              MaterialStateProperty.all<Color>(Colors.white),
-                          backgroundColor: MaterialStateProperty.all<Color>(
-                              Colors.transparent),
-                          shape: MaterialStateProperty.all<
-                                  RoundedRectangleBorder>(
-                              RoundedRectangleBorder(
-                                  // borderRadius: BorderRadius.circular(18.0),
-                                  side: BorderSide(color: Constant.primary)))),
-                      onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => DietForBulking()))
-                ),
-                )
-              ],
-            ),
-          Padding(
-            padding: const EdgeInsets.all(15.0),
-            child: GridView.builder(
-                physics: NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 5,
-                  crossAxisSpacing: 5.0,
-                  mainAxisSpacing: 5.0,
-                ),
-                itemCount: 30,
-                itemBuilder: (context, index) {
-                  return getNumberCalender(index+1);
-                
-                },
+                  )
+                ],
               ),
-          ),
-        ],
-      );
-          }
-        },
+            Padding(
+              padding: const EdgeInsets.all(15.0),
+              child: GridView.builder(
+                  physics: NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 5,
+                    crossAxisSpacing: 5.0,
+                    mainAxisSpacing: 5.0,
+                  ),
+                  itemCount: 30,
+                  itemBuilder: (context, index) {
+                    return getNumberCalender(index+1);
+                  
+                  },
+                ),
+            ),
+          ],
+        );
+            }
+          },
+        ),
       ),
       
         

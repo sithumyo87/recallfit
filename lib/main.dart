@@ -19,10 +19,12 @@ import 'package:workout/Page/Workout.dart';
 import 'package:workout/Page/Workout_detail.dart';
 import 'package:workout/Page/Workout_play.dart';
 import 'package:workout/Page/Workout_program.dart';
+import 'package:workout/Page/Personal_Reg.dart';
 import 'package:workout/Settings/Account_setting.dart';
 import 'package:workout/Settings/Contact.dart';
 import 'package:workout/Settings/Password_change.dart';
 import 'package:workout/Settings/Username_change.dart';
+import 'package:workout/Settings/Body_change.dart';
 import 'package:workout/dependency_injection.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -77,8 +79,9 @@ class MyApp extends StatelessWidget {
       '/setting': (context) => Setting(),
       '/account_setting': (context) => AccountSetting(),
       '/username_change': (context) => UsernameChange(),
+        '/body_change': (context) => BodyChange(),
       '/password_change': (context) => PasswordChange(),
-        '/contact': (context) => Contact(),
+      '/contact': (context) => Contact(),
      },
      theme: ThemeData(fontFamily: myLocale.languageCode == "en" ?  "Oswald" : "Padauk",scaffoldBackgroundColor: Colors.black,
        primaryTextTheme: Typography(platform: TargetPlatform.iOS).white,

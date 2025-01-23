@@ -14,6 +14,7 @@ import 'package:workout/model/user_model.dart';
 import 'package:workout/net/firebase.dart';
 import 'package:workout/util/Loading.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -28,16 +29,30 @@ class _HomeState extends State<Home> {
   String? accountType;
   String? accountTime;
   String? accountName;
+  // final SharedPreferences preferences;
 
   @override
   void initState() {
-    accountUpdate();
-    getAccountDetail();
+    // accountUpdate();\
+    getUserData();
+    // getAccountDetail();
     print(DateTime.now());
     // loadData();
     super.initState();
   }
 
+  void getUserData() async{
+    setState((){
+      isLoading = true;
+    });
+
+   final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      isLoading = false;
+      accountName = prefs.getString("name").toString();
+      // print("this is accou")
+    });
+  }
   void signUserOut() {
     _exitApp(context);
   }
@@ -168,42 +183,43 @@ class _HomeState extends State<Home> {
                                     ),
                                     Row(
                                       children: [
-                                        if (auth.currentUser != null) ...[
-                                          if (auth.currentUser!.displayName ==
-                                                  "" ||
-                                              auth.currentUser!.displayName ==
-                                                  null) ...[
-                                            if (accountName != "" ||
-                                                accountName != null) ...[
-                                              Text(
-                                                accountName.toString(),
-                                                style: TextStyle(
-                                                    fontWeight: FontWeight.bold,
-                                                    fontSize: 18,
-                                                    color: Colors.white),
-                                              )
-                                            ] else ...[
-                                              Text(
-                                                "Users",
-                                                style: TextStyle(
-                                                    fontWeight: FontWeight.bold,
-                                                    fontSize: 18,
-                                                    color: Colors.white),
-                                              )
-                                            ]
-                                          ] else ...[
-                                            Text(
-                                              auth.currentUser!.displayName
-                                                  .toString(),
-                                              style: TextStyle(
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 18,
-                                                  color: Colors.white),
-                                            )
-                                          ]
-                                        ] else ...[
-                                          Text("User"),
-                                        ],
+                                        // if (auth.currentUser != null) ...[
+                                        //   if (auth.currentUser!.displayName ==
+                                        //           "" ||
+                                        //       auth.currentUser!.displayName ==
+                                        //           null) ...[
+                                        //     if (accountName != "" ||
+                                        //         accountName != null) ...[
+                                        //       Text(
+                                        //         accountName.toString(),
+                                        //         style: TextStyle(
+                                        //             fontWeight: FontWeight.bold,
+                                        //             fontSize: 18,
+                                        //             color: Colors.white),
+                                        //       )
+                                        //     ] else ...[
+                                        //       Text(
+                                        //         "Users",
+                                        //         style: TextStyle(
+                                        //             fontWeight: FontWeight.bold,
+                                        //             fontSize: 18,
+                                        //             color: Colors.white),
+                                        //       )
+                                        //     ]
+                                        //   ] else ...[
+                                        //     Text(
+                                        //       auth.currentUser!.displayName
+                                        //           .toString(),
+                                        //       style: TextStyle(
+                                        //           fontWeight: FontWeight.bold,
+                                        //           fontSize: 18,
+                                        //           color: Colors.white),
+                                        //     )
+                                        //   ]
+                                        // ] else ...[
+                                        //   Text("User"),
+                                        // ],
+                                        Text(accountName ?? "Test",style: TextStyle(color: Colors.white),),
                                         Text(
                                             accountType == "()" ||
                                                     accountType == "" ||
@@ -215,7 +231,7 @@ class _HomeState extends State<Home> {
                                                 color: Constant.primary)),
                                       ],
                                     ),
-                                    Text('${auth.currentUser!.email}',style: TextStyle(color: Colors.white,fontSize: 10),),
+                                    // Text('${auth.currentUser!.email}' ??  "HEllo Email",style: TextStyle(color: Colors.white,fontSize: 10),),
                                   ],
                                 ),
                               ),
@@ -262,9 +278,9 @@ class _HomeState extends State<Home> {
                           fontWeight: FontWeight.bold,
                           color: Constant.primary),
                     ),
-                    SizedBox(
-                      height: 10,
-                    ),
+                    // SizedBox(
+                    //   height: 10,
+                    // ),
                     Stack(
                       children: [
                         ClipRRect(

@@ -53,43 +53,43 @@ class _WorkoutProgramState extends State<WorkoutProgram> {
             SizedBox(
               height: 10,
             ),
-          Container(
-                height: 30,
-                child: ListView.builder(
-                  physics: const BouncingScrollPhysics(),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: category.length,
-                  itemBuilder: (context, index) => GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        // selectedIndex = index;
-                        // if (category[selectedIndex] == "Trending now") {
-                        //   TrendingNow();
-                        // }
-                      });
-                    },
-                    child: Container(
-                      alignment: Alignment.center,
-                      margin: const EdgeInsets.only(left: 10),
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      decoration: BoxDecoration(
-                        color: index == 1
-                            ? Constant.primary
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(
-                          color: Colors.white30,
-                          width: 1.0,
-                        ),
-                      ),
-                      child: Text(
-                        category[index],
-                        style: const TextStyle(color: Colors.white),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+          // Container(
+          //       height: 30,
+          //       child: ListView.builder(
+          //         physics: const BouncingScrollPhysics(),
+          //         scrollDirection: Axis.horizontal,
+          //         itemCount: category.length,
+          //         itemBuilder: (context, index) => GestureDetector(
+          //           onTap: () {
+          //             setState(() {
+          //               // selectedIndex = index;
+          //               // if (category[selectedIndex] == "Trending now") {
+          //               //   TrendingNow();
+          //               // }
+          //             });
+          //           },
+          //           child: Container(
+          //             alignment: Alignment.center,
+          //             margin: const EdgeInsets.only(left: 10),
+          //             padding: const EdgeInsets.symmetric(horizontal: 20),
+          //             decoration: BoxDecoration(
+          //               color: index == 1
+          //                   ? Constant.primary
+          //                   : Colors.transparent,
+          //               borderRadius: BorderRadius.circular(5),
+          //               border: Border.all(
+          //                 color: Colors.white30,
+          //                 width: 1.0,
+          //               ),
+          //             ),
+          //             child: Text(
+          //               category[index],
+          //               style: const TextStyle(color: Colors.white),
+          //             ),
+          //           ),
+          //         ),
+          //       ),
+          //     ),
         SizedBox(
                 height: 15,
               ),
@@ -97,7 +97,7 @@ class _WorkoutProgramState extends State<WorkoutProgram> {
                 "https://blog.nasm.org/hubfs/circuit-training.jpg"),
             SizedBox(height: 20,),
             WorkoutProgram("Crossfit",
-                "https://www.atreq.com/cdn/shop/articles/Cross_fit_Training_2df2e098-2b67-4e03-8ec6-3a27ce4e240d.jpg?v=1588854724"),
+                "https://plus.unsplash.com/premium_photo-1664109999840-3f7e97489e53?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"),
             SizedBox(height: 20,),
             WorkoutProgram("Barre",
                 "https://balancedbody-wp.azurefd.net/app/uploads/2022/04/barre.jpg"),

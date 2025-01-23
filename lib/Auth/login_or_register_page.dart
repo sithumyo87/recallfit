@@ -27,22 +27,29 @@ class _LoginOrRegisterPageState extends State<LoginOrRegisterPage> {
     if(widget.typeSign == "login"){
       print("This is login");
       if (showLoginPage) {
+        print("h3");
+
         return Login(
           onTap: tooglePages,
         );
       } else {
+        print("h4");
+
         return Register(
           onTap: tooglePages,
         );
       }
     }else{
       if (showLoginPage) {
-        getData();
+        // getData();
+        print("h1");
         return Register(
           onTap: tooglePages,
         );
         
       } else {
+        print("h2");
+
         return Login(
           onTap: tooglePages,
         );

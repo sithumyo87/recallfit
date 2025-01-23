@@ -91,46 +91,47 @@ class _WorkoutState extends State<Workout> {
               SizedBox(
                 height: 10,
               ),
-                      Container(
-                  height: 30,
-                  child: ListView.builder(
-                    physics: const BouncingScrollPhysics(),
-                    scrollDirection: Axis.horizontal,
-                    itemCount: category.length,
-                    itemBuilder: (context, index) => GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          // selectedIndex = index;
-                          // if (category[selectedIndex] == "Trending now") {
-                          //   TrendingNow();
-                          // }
-                        });
-                      },
-                      child: Container(
-                        alignment: Alignment.center,
-                        margin: const EdgeInsets.only(left: 10),
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        decoration: BoxDecoration(
-                          color: index == 1
-                              ? Constant.primary
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(5),
-                          border: Border.all(
-                            color: Colors.white30,
-                            width: 1.0,
-                          ),
-                        ),
-                        child: Text(
-                          category[index],
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                    SizedBox(
-                  height: 15,
-                ),
+              //category Search
+                //       Container(
+                //   height: 30,
+                //   child: ListView.builder(
+                //     physics: const BouncingScrollPhysics(),
+                //     scrollDirection: Axis.horizontal,
+                //     itemCount: category.length,
+                //     itemBuilder: (context, index) => GestureDetector(
+                //       onTap: () {
+                //         setState(() {
+                //           // selectedIndex = index;
+                //           // if (category[selectedIndex] == "Trending now") {
+                //           //   TrendingNow();
+                //           // }
+                //         });
+                //       },
+                //       child: Container(
+                //         alignment: Alignment.center,
+                //         margin: const EdgeInsets.only(left: 10),
+                //         padding: const EdgeInsets.symmetric(horizontal: 20),
+                //         decoration: BoxDecoration(
+                //           color: index == 1
+                //               ? Constant.primary
+                //               : Colors.transparent,
+                //           borderRadius: BorderRadius.circular(5),
+                //           border: Border.all(
+                //             color: Colors.white30,
+                //             width: 1.0,
+                //           ),
+                //         ),
+                //         child: Text(
+                //           category[index],
+                //           style: const TextStyle(color: Colors.white),
+                //         ),
+                //       ),
+                //     ),
+                //   ),
+                // ),
+                //     SizedBox(
+                //   height: 15,
+                // ),
                        WorkoutProgram("Chest",
                   "https://images.unsplash.com/photo-1584466977773-e625c37cdd50?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=387&q=80",1),
               SizedBox(height: 20,),
@@ -144,7 +145,7 @@ class _WorkoutState extends State<Workout> {
                   "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80",4),
               SizedBox(height: 20,),
               WorkoutProgram("Tricep",
-                  "https://images.unsplash.com/photo-1507398941214-572c25f4b1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=773&q=80",5),
+                  "https://images.unsplash.com/photo-1507398941214-572c25f4b1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=773&q=80",4),
               SizedBox(height: 20,),
               WorkoutProgram("Abs",
                   "https://images.unsplash.com/photo-1577221084712-45b0445d2b00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=398&q=80",6),
@@ -152,7 +153,7 @@ class _WorkoutState extends State<Workout> {
                 height: 20,
               ),
               WorkoutProgram("Leg",
-                  "https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=869&q=80",7),
+                  "https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=869&q=80",5),
                       ],
               ),
                     ),

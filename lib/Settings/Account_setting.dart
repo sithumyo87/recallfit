@@ -51,6 +51,7 @@ class _AccountSettingState extends State<AccountSetting> {
               margin: EdgeInsets.symmetric(vertical: 15, horizontal: 10),
               child: ListView(
                 children: ListTile.divideTiles(context: context, tiles: [
+                  
                   Text(
                     'Personal Details'.toUpperCase(),
                     style: TextStyle(
@@ -59,6 +60,8 @@ class _AccountSettingState extends State<AccountSetting> {
                         fontWeight: FontWeight.bold),
                   ),
                   getListViewContent(Icons.person, "Username Change",llink: "/username_change"),
+                  getListViewContent(Icons.accessibility_sharp, "Body Data Change",
+                      llink: "/body_change"),
                   Container(height: 0.6, color: Colors.white30),
                   getListViewContent(Icons.lock, "Password Change",
                       llink: "/password_change"),

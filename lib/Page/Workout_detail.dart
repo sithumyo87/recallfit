@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/src/widgets/placeholder.dart';
+import 'package:gif/gif.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:workout/Constant.dart';
 import 'package:workout/Page/Workout_play.dart';
@@ -22,7 +23,7 @@ class WorkoutDetail extends StatefulWidget {
   State<WorkoutDetail> createState() => _WorkoutDetailState();
 }
 
-class _WorkoutDetailState extends State<WorkoutDetail> {
+class _WorkoutDetailState extends State<WorkoutDetail>  with TickerProviderStateMixin {
   bool isLoading = true;
   TextEditingController controller = new TextEditingController();
 
@@ -30,17 +31,21 @@ class _WorkoutDetailState extends State<WorkoutDetail> {
   int? checkTraining;
   @override
   void initState() {
+    GifController _controller = GifController(vsync:this);
     super.initState();
-    getFormData();
+    getFormData("");
     print(widget.trainingCat);
     print("Hi");
   }
 
-  void getFormData() async {
+  void getFormData(String? searchText) async {
     try {
       var url = Uri.parse(
-          '${apiPath}/training/${widget.trainingCat}');
+          '${apiPath}/training/${widget.trainingCat}/$searchText');
       print('get list url $url');
+      // if(searchText != null){
+      //   url += "";
+      // }
       http.Response response = await http.get(url);
       print('repsone $response');
       var data = jsonDecode(response.body); 
@@ -87,6 +92,8 @@ class _WorkoutDetailState extends State<WorkoutDetail> {
   @override
   Widget build(BuildContext context) {
     var mSize = MediaQuery.of(context).size;
+    
+    
     return Scaffold(
         appBar: AppBar(
           title:  Text(Constant.trainingCat(widget.trainingCat.toString())),
@@ -112,6 +119,9 @@ class _WorkoutDetailState extends State<WorkoutDetail> {
                                 hintText: 'Search',
                                 border: InputBorder.none),
                             onChanged: onSearchTextChanged,
+                            onSubmitted: (value){
+                              getFormData(value);
+                            },
                           ),
                           iconColor: Constant.primary,
                           trailing: new IconButton(
@@ -119,7 +129,9 @@ class _WorkoutDetailState extends State<WorkoutDetail> {
                             onPressed: () {
                               controller.clear();
                               onSearchTextChanged('');
+                              getFormData("");
                             },
+                            
                           ),
                         ),
                       ),
@@ -127,6 +139,7 @@ class _WorkoutDetailState extends State<WorkoutDetail> {
                     SizedBox(
                       height: 20,
                     ),
+                  
                     workouts.length > 0
                         ? new Expanded(
                             child: _searchResult.length != 0 ||

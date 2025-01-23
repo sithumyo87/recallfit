@@ -8,6 +8,7 @@ import 'package:workout/Page/Get_started.dart';
 import 'package:workout/Page/Home.dart';
 import 'package:workout/Page/Language.dart';
 import 'package:workout/util/Loading.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -26,9 +27,11 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void getData() async {
     bool result = await InternetConnectionChecker().hasConnection;
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      var email = prefs.getString('email');
     if (result == true) {
       Future.delayed(Duration(seconds: 3), () {
-        if (FirebaseAuth.instance.currentUser != null) {
+        if (email != null) {
            Navigator.push(
               context,
               MaterialPageRoute(

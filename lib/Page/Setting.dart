@@ -6,6 +6,7 @@ import 'package:workout/Constant.dart';
 import 'package:workout/Page/Bottom_nav.dart';
 import 'package:workout/Page/Get_started.dart';
 import 'package:workout/Settings/Account_setting.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Setting extends StatefulWidget {
   const Setting({super.key});
@@ -50,8 +51,11 @@ class _SettingState extends State<Setting> {
                     tiles: [
                       Text('General'.toUpperCase(),style: TextStyle(color: Colors.blueGrey,fontSize: 13,fontWeight: FontWeight.bold),),
                       getListViewContent(
-                        Icons.person,"Account", link: "/account_setting"
+                        Icons.person,"Profile", link: "/profile"
                       ),
+                      Container(height: 0.6, color: Colors.white30),
+                      getListViewContent(Icons.person, "Account",
+                      link: "/account_setting"),
                       Container(height: 0.6, color: Colors.white30),
                       getListViewContent(Icons.contact_page, "Contact",link: "/contact"),
                       Container(height: 0.6, color: Colors.white30),
@@ -105,8 +109,10 @@ void signUserOut() {
               ),
             ),
             ElevatedButton(
-              onPressed: () {
-                FirebaseAuth.instance.signOut();
+              onPressed: () async{
+                // FirebaseAuth.instance.signOut();
+                SharedPreferences preferences = await SharedPreferences.getInstance();
+            await preferences.clear();
                 Navigator.push(context,
                     MaterialPageRoute(builder: (context) => GetStarted()));
               },

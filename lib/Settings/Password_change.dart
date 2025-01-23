@@ -7,7 +7,10 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:workout/Constant.dart';
 import 'package:workout/Page/Bottom_nav.dart';
+import 'package:workout/api/apilink.dart';
+import 'package:workout/util/Loading.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class PasswordChange extends StatefulWidget {
   const PasswordChange({super.key});
@@ -23,118 +26,176 @@ class _PasswordChangeState extends State<PasswordChange> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
    final textFieldFocusNode = FocusNode();
    bool isLoading =false;
+    String? userId;
   @override
   void initState() {
     // accountUpdate();
     super.initState();
+    getUserData();
   }
 
+  
+
+void getUserData() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      userId = prefs.getInt("id").toString();
+      // print("this is accou")
+    });
+  }
   void _changePassword(String currentpassword,String newPassword) async {
-    FirebaseAuth auth = FirebaseAuth.instance;
-        final User? user = auth.currentUser;
-    String? email = auth.currentUser!.email;
+    try{
+      if(passwordController.text == confirmpasswordController.text){
+          // print(userId);
+        var response = await http.post(
 
-    try {
-      
-        if (passwordController.text == confirmpasswordController.text) {
-          UserCredential userCredential =
-          await FirebaseAuth.instance.signInWithEmailAndPassword(
-        email: email.toString(),
-        password: currentpassword,
-      );
+            // ignore: unnecessary_brace_in_string_interps
+            Uri.parse('${apiPath}/passUpd/${userId}'),
+            body: {
+              "old_password" : currentPasswordController.text,
+              'new_password': passwordController.text,
+            });
 
-      user!.updatePassword(newPassword).then((_) {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: Text("Successfully changed password"),
-                // content: Text(content),
-                actions: <Widget>[
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    child: Text("Done"),
-                  )
-                ],
-              );
-            });
-        setState(() {
-          isLoading = false;
-        });
-        print("Successfully changed password");
-      }).catchError((error) {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: Text(error.toString()),
-                // content: Text(content),
-                actions: <Widget>[
-                  TextButton(
-                    onPressed: () {
-                      isLoading = false;
-                      Navigator.pop(context);
-                    },
-                    child: Text("Done"),
-                  )
-                ],
-              );
-            });
-            setState(() {
-            isLoading = false;
-          });
-        print("Password can't be changed" + error.toString());
-        //This might happen, when the wrong password is in, the user isn't found, or if the user hasn't logged in recently.
-      });
+        if (response.statusCode == 200) {
+          var data = jsonDecode(response.body);
+          showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return AlertDialog(
+                  title: Text("Successfully Updated"),
+                  // content: Text(content),87654321
+                  actions: <Widget>[
+                    TextButton(
+                      onPressed: () {
+                         
+                        Navigator.pop(context);
+                        setState(() {
+                          isLoading = false;
+                        });
+                      },
+                      child: Text("Done"),
+                    )
+                  ],
+                );
+              });
+        } else {
+          Navigator.pop(context);
+          showAlertDialog('wrong credentials!', context);
+          print('failed');
         }
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'user-not-found') {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: Text('No user found for that email.'),
-                // content: Text(content),
-                actions: <Widget>[
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    child: Text("Done"),
-                  )
-                ],
-              );
-            });
-            setState(() {
-          isLoading = false;
-        });
-        print('No user found for that email.');
-      } else if (e.code == 'wrong-password') {
-         showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: Text('Wrong password .'),
-                // content: Text(content),
-                actions: <Widget>[
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    child: Text("Done"),
-                  )
-                ],
-              );
-            });
-            setState(() {
-          isLoading = false;
-        });
-        print('Wrong password provided for that user.');
       }
+    } catch (e) {
+      Navigator.pop(context);
+      print(e.toString());
     }
   }
+
+  // void _changePassword(String currentpassword,String newPassword) async {
+  //   FirebaseAuth auth = FirebaseAuth.instance;
+  //       final User? user = auth.currentUser;
+  //   String? email = auth.currentUser!.email;
+
+  //   try {
+      
+  //       if (passwordController.text == confirmpasswordController.text) {
+  //         UserCredential userCredential =
+  //         await FirebaseAuth.instance.signInWithEmailAndPassword(
+  //       email: email.toString(),
+  //       password: currentpassword,
+  //     );
+
+  //     user!.updatePassword(newPassword).then((_) {
+  //       showDialog(
+  //           context: context,
+  //           builder: (BuildContext context) {
+  //             return AlertDialog(
+  //               title: Text("Successfully changed password"),
+  //               // content: Text(content),
+  //               actions: <Widget>[
+  //                 TextButton(
+  //                   onPressed: () {
+  //                     Navigator.pop(context);
+  //                   },
+  //                   child: Text("Done"),
+  //                 )
+  //               ],
+  //             );
+  //           });
+  //       setState(() {
+  //         isLoading = false;
+  //       });
+  //       print("Successfully changed password");
+  //     }).catchError((error) {
+  //       showDialog(
+  //           context: context,
+  //           builder: (BuildContext context) {
+  //             return AlertDialog(
+  //               title: Text(error.toString()),
+  //               // content: Text(content),
+  //               actions: <Widget>[
+  //                 TextButton(
+  //                   onPressed: () {
+  //                     isLoading = false;
+  //                     Navigator.pop(context);
+  //                   },
+  //                   child: Text("Done"),
+  //                 )
+  //               ],
+  //             );
+  //           });
+  //           setState(() {
+  //           isLoading = false;
+  //         });
+  //       print("Password can't be changed" + error.toString());
+  //       //This might happen, when the wrong password is in, the user isn't found, or if the user hasn't logged in recently.
+  //     });
+  //       }
+  //   } on FirebaseAuthException catch (e) {
+  //     if (e.code == 'user-not-found') {
+  //       showDialog(
+  //           context: context,
+  //           builder: (BuildContext context) {
+  //             return AlertDialog(
+  //               title: Text('No user found for that email.'),
+  //               // content: Text(content),
+  //               actions: <Widget>[
+  //                 TextButton(
+  //                   onPressed: () {
+  //                     Navigator.pop(context);
+  //                   },
+  //                   child: Text("Done"),
+  //                 )
+  //               ],
+  //             );
+  //           });
+  //           setState(() {
+  //         isLoading = false;
+  //       });
+  //       print('No user found for that email.');
+  //     } else if (e.code == 'wrong-password') {
+  //        showDialog(
+  //           context: context,
+  //           builder: (BuildContext context) {
+  //             return AlertDialog(
+  //               title: Text('Wrong password .'),
+  //               // content: Text(content),
+  //               actions: <Widget>[
+  //                 TextButton(
+  //                   onPressed: () {
+  //                     Navigator.pop(context);
+  //                   },
+  //                   child: Text("Done"),
+  //                 )
+  //               ],
+  //             );
+  //           });
+  //           setState(() {
+  //         isLoading = false;
+  //       });
+  //       print('Wrong password provided for that user.');
+  //     }
+  //   }
+  // }
 
   bool _obscured1 = true;
   bool _obscured2 = true;
@@ -325,5 +386,24 @@ class _PasswordChangeState extends State<PasswordChange> {
 
   void goToBack() {
     Navigator.of(context).pop();
+  }
+
+  void showAlertDialog(String title, BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(title),
+            // content: Text(content),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: title != 'Unauthorized' ? Text('CLOSE') : Text('OKAY'),
+              )
+            ],
+          );
+        });
   }
 }

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:ffi';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
@@ -5,10 +8,14 @@ import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:workout/Auth/model.dart';
+import 'package:workout/Auth/Forget_password.dart';
 import 'package:workout/Constant.dart';
 import 'package:workout/Page/Home.dart';
 import 'package:workout/net/firebase.dart';
+import 'package:workout/api/apilink.dart';
 import 'package:workout/util/Loading.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 
 class Login extends StatefulWidget {
@@ -35,6 +42,61 @@ class _LoginState extends State<Login> {
   final textFieldFocusNode = FocusNode();
   bool _obscured = true;
 
+  void signInUserWithBackend() async{
+    String email = emailController.text;
+    String password = passwordController.text;
+    print(password);
+    print(apiPath);
+     try{
+    var response = await http.post(
+        // ignore: unnecessary_brace_in_string_interps
+        Uri.parse(
+          '${apiPath}/login'),
+        body: {
+          'email' : email,
+          'password' : password,
+        }
+      );
+      if(response.statusCode == 200){
+        
+        var data = jsonDecode(response.body);
+        print(data);
+        print('Login successfully');
+        var isPremium = int.parse(data["user"]["is_premium"]);
+        // var height = int.parse(data["user"]["height"] ?? 0) ?? 0;
+       var height = data["user"]["height"].runtimeType == Null ? 0 : int.parse(data["user"]["height"]);
+       var gender = data["user"]["gender"].runtimeType == Null ? 0 : int.parse(data["user"]["gender"]);
+       var weight = data["user"]["weight"].runtimeType == Null ? 0 : int.parse(data["user"]["weight"]);
+        // var gender = int.parse(data["user"]["gender"] ?? 0) ?? 0;
+        // var weight = int.parse(data["user"]["weight"] ?? 0) ?? 0;
+        
+      
+        // print(data["user"]["is_premium"].runtimeType);
+         SharedPreferences prefs = await SharedPreferences.getInstance();
+         await prefs.setString("name", data["user"]["name"]);
+        await prefs.setInt("id", data["user"]["id"]);
+         await prefs.setString("email", data["user"]["email"]);
+         await prefs.setString("age", data["user"]["age"] ?? "");
+         await prefs.setInt("height", height );
+         await prefs.setInt("gender",gender );
+        await prefs.setInt("weight", weight );
+        await prefs.setInt("is_premium", isPremium);
+  //  Navigator.push(
+            // context, MaterialPageRoute(builpushReepder: (context) => Home()));
+            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => Home()));
+      }else {
+        // Navigator.pop(context);
+        showAlertDialog('wrong credentials!', context);
+        print('failed');
+      }
+    }catch(e){
+      Navigator.pop(context);
+      print(e.toString());
+      print("failed at catch");
+    }
+
+
+  }
   void singUserIn() async{
     showDialog(context: context, builder: (context){
       return const Center(
@@ -250,6 +312,12 @@ class _LoginState extends State<Login> {
                Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
                 child: InkWell(
+                  onTap: () {
+                       Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => ForgetPassword()));
+                  },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -272,7 +340,7 @@ class _LoginState extends State<Login> {
                       ),
                       onPressed: () {
               
-                        singUserIn();
+                        signInUserWithBackend();
                         print('Successfully log in ');
                         // Navigator.pushNamed(context, '/home');
                       },
@@ -280,85 +348,85 @@ class _LoginState extends State<Login> {
                   ),
                 ),
               ),
-              Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                  child: InkWell(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('--------- Or Sign In With ---------',
-                            style: TextStyle(color: Constant.primary)),
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 10, horizontal: 60),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      // ElevatedButton(
-                      //   style: ElevatedButton.styleFrom(
-                      //     primary: Colors.white,
-                      //     onPrimary: Colors.black,
-                      //   ),
-                      //   onPressed: () {
-                      //     // googleLogin();
-                      //     signInWithFacebook();
-                      //   },
-                      //   child: Padding(
-                      //     padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
-                      //     child: Row(
-                      //       mainAxisSize: MainAxisSize.min,
-                      //       mainAxisAlignment: MainAxisAlignment.center,
-                      //       children: const [
-                      //         Image(
-                      //           image: AssetImage(
-                      //               "assets/image/facebook_logo.png"),
-                      //           height: 18.0,
-                      //           width: 24,
-                      //         ),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // ),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          primary: Colors.white,
-                          onPrimary: Colors.black,
-                        ),
-                        onPressed: () async{
-                          _signInWithGoogle();
-                          print("Google");
-                          // loginWithEmailAndPassword(
-                          //         emailController.text,passwordController.text);
-                          //   if (userCredential.value != null){}
-                              // print(userCredential.value.user!.email);
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: const [
-                              Image(
-                                image:
-                                    AssetImage("assets/image/google_logo.png"),
-                                height: 18.0,
-                                width: 24,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              // Padding(
+              //     padding:
+              //         const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+              //     child: InkWell(
+              //       child: Row(
+              //         mainAxisAlignment: MainAxisAlignment.center,
+              //         children: [
+              //           Text('--------- Or Sign In With ---------',
+              //               style: TextStyle(color: Constant.primary)),
+              //         ],
+              //       ),
+              //     ),
+              //   ),
+              //   SizedBox(
+              //     height: 20,
+              //   ),
+              //   Padding(
+              //     padding:
+              //         const EdgeInsets.symmetric(vertical: 10, horizontal: 60),
+              //     child: Row(
+              //       mainAxisAlignment: MainAxisAlignment.center,
+              //       children: [
+              //         // ElevatedButton(
+              //         //   style: ElevatedButton.styleFrom(
+              //         //     primary: Colors.white,
+              //         //     onPrimary: Colors.black,
+              //         //   ),
+              //         //   onPressed: () {
+              //         //     // googleLogin();
+              //         //     signInWithFacebook();
+              //         //   },
+              //         //   child: Padding(
+              //         //     padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
+              //         //     child: Row(
+              //         //       mainAxisSize: MainAxisSize.min,
+              //         //       mainAxisAlignment: MainAxisAlignment.center,
+              //         //       children: const [
+              //         //         Image(
+              //         //           image: AssetImage(
+              //         //               "assets/image/facebook_logo.png"),
+              //         //           height: 18.0,
+              //         //           width: 24,
+              //         //         ),
+              //         //       ],
+              //         //     ),
+              //         //   ),
+              //         // ),
+              //         ElevatedButton(
+              //           style: ElevatedButton.styleFrom(
+              //             primary: Colors.white,
+              //             onPrimary: Colors.black,
+              //           ),
+              //           onPressed: () async{
+              //             _signInWithGoogle();
+              //             print("Google");
+              //             // loginWithEmailAndPassword(
+              //             //         emailController.text,passwordController.text);
+              //             //   if (userCredential.value != null){}
+              //                 // print(userCredential.value.user!.email);
+              //           },
+              //           child: Padding(
+              //             padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
+              //             child: Row(
+              //               mainAxisSize: MainAxisSize.min,
+              //               mainAxisAlignment: MainAxisAlignment.center,
+              //               children: const [
+              //                 Image(
+              //                   image:
+              //                       AssetImage("assets/image/google_logo.png"),
+              //                   height: 18.0,
+              //                   width: 24,
+              //                 ),
+              //               ],
+              //             ),
+              //           ),
+              //         ),
+              //       ],
+              //     ),
+              //   ),
               SizedBox(
                 height: 50,
               ),
